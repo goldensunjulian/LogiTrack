@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public interface MovimientoService {
@@ -16,4 +17,6 @@ public interface MovimientoService {
     List<MovimientoDtoResponse> buscarPorUsuario(Long usuarioId);
     List<MovimientoDtoResponse> buscarPorTipo(String tipoMovimiento);
     List<MovimientoDtoResponse> buscarPorFechas(LocalDateTime inicio, LocalDateTime fin);
+    List<MovimientoDtoResponse> listarRecientes();
+    Map<String, Long> obtenerReportePorMovimiento();
 }

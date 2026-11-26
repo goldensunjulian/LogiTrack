@@ -94,4 +94,13 @@ public class MovimientoController {
         movimientoService.eliminar(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
+    @Operation(summary = "Movimientos recientes", description = "Ve los primeros 10 movimientos")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Lista obtenida correctamente")
+    })
+    @GetMapping("/reciente")
+    public ResponseEntity<List<MovimientoDtoResponse>> listarRecientes(){
+        return ResponseEntity.ok(movimientoService.listarRecientes());
+    }
+
 }

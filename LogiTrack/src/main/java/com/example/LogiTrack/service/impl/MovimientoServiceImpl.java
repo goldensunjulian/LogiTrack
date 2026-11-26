@@ -14,7 +14,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -136,5 +138,32 @@ public class MovimientoServiceImpl implements MovimientoService {
                         m.getBodegaDestino() != null ? bodegaMapper.entityToDto(m.getBodegaDestino(), usuarioMapper.entityToDto(m.getBodegaDestino().getUsuarioEncargado())) : null
                 )
         ).toList();
+    }
+
+    @Override
+    public List<MovimientoDtoResponse> listarRecientes() {
+        return movimientoRepository.findTop10ByOrderByFechaDesc().stream().map(m ->
+                movimientoMapper.entityToDto(
+                        m,
+                        usuarioMapper.entityToDto(m.getUsuario()),
+                        m.getBodegaOrigen() != null ? bodegaMapper.entityToDto(m.getBodegaOrigen(), usuarioMapper.entityToDto(m.getBodegaOrigen().getUsuarioEncargado())) : null,
+                        m.getBodegaDestino() != null ? bodegaMapper.entityToDto(m.getBodegaDestino(), usuarioMapper.entityToDto(m.getBodegaDestino().getUsuarioEncargado())) : null
+                )
+        ).toList();
+    }
+
+    @Override
+    public Map<String, Long> obtenerReportePorMovimiento() {
+        long total = movimientoRepository.count();
+        long entrada = movimientoRepository.countByTipoMovimiento(TipoMovimiento.entrada);
+        long salida = movimientoRepository.countByTipoMovimiento(TipoMovimiento.salida);
+        long transferencia = movimientoRepository.countByTipoMovimiento(TipoMovimiento.transferencia);
+
+        Map<String, Long> reporteTipo = new LinkedHashMap<>();
+        reporteTipo.put("Total de movimientos ",total );
+        reporteTipo.put("Entrada ", entrada);
+        reporteTipo.put("Salida ", salida);
+        reporteTipo.put("Transferencia ", transferencia);
+        return reporteTipo;
     }
 }

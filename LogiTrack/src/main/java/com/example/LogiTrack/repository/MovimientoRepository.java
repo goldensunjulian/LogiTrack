@@ -18,4 +18,8 @@ public interface MovimientoRepository extends JpaRepository<Movimiento, Long> {
 
     // Movimientos por rango de fechas
     List<Movimiento> findByFechaBetween(LocalDateTime inicio, LocalDateTime fin);
+
+    List<Movimiento> findTop10ByOrderByFechaDesc();
+
+    long countByTipoMovimiento(TipoMovimiento tipoMovimiento);
 }
